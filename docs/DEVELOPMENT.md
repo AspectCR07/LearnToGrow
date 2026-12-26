@@ -34,6 +34,7 @@ iOS needs a Mac: `npm i @capacitor/ios && npx cap add ios`.
 | `src/data/detail.ts` | The detailed lessons with worked examples |
 | `src/data/assets.ts` | The seven investment types, what to check, and where the buy links go |
 | `src/engine/` | Plan, simulation, Smart Score, streaks. No screen code, so it is easy to test. |
+| `src/engine/backup.ts` | Encrypts backups with the person's password (PBKDF2-SHA256, then AES-256-GCM) |
 | `ml/train.py` | Market assumptions and model training |
 | `server/server.ts` | Serves the built app. No dependencies, and stores nothing. |
 

@@ -80,7 +80,9 @@ No. It never holds your money or places orders. It explains things and links to 
 
 <details><summary><b>How do I move my progress to a new phone?</b></summary><br>
 
-Go to **You → Save a backup**, send the file to your new phone, then choose **You → Restore a backup**. The file is not encrypted, so keep it private.
+Go to **You → Save a backup** and choose a password. Send the file to your new phone, then choose **You → Restore a backup** and type the same password.
+
+The file is encrypted (AES-256), so nobody can read it without the password. **If you forget the password, the backup cannot be opened.**
 </details>
 
 <details><summary><b>Does it work offline?</b></summary><br>

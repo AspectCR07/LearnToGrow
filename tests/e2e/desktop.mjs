@@ -16,6 +16,8 @@ try {
   await page.locator('nav').getByRole('button', { name: 'Score' }).click()
   await page.getByText('Scored on sense, not size').waitFor()
   await page.reload(); await page.locator('nav').waitFor() // the name was saved
+  await page.locator('nav').getByRole('button', { name: 'You' }).click(); await page.getByRole('button', { name: 'Save a backup' }).click()
+  await page.getByText('Lock your backup').waitFor() // encryption works inside the desktop app
   assert.deepEqual(errors, [])
   console.log('Desktop app starts, works and saves')
 } finally { await app.close() }

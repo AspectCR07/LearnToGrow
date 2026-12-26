@@ -1,6 +1,6 @@
 // Uses the built app the way a person would, in a real browser. Run: npm run build && npm run test:app
 import assert from 'node:assert/strict'
-import { mkdirSync } from 'node:fs'
+import { mkdirSync, readFileSync } from 'node:fs'
 import { chromium } from 'playwright-core'
 import { createApp } from '../../server/server.ts'
 import { LESSONS } from '../../src/data/lessons.ts'
@@ -77,13 +77,21 @@ async function journey(page, fits) {
   await fits('Storm'); await page.getByRole('button', { name: 'Finish', exact: true }).click()
 
   await tab(page, 'You'); await fits('You')
-  const wait = page.waitForEvent('download'); await page.getByRole('button', { name: 'Save a backup' }).click()
-  const backup = await (await wait).path()
+  await page.getByRole('button', { name: 'Save a backup' }).click(); await fits('Lock backup')
+  await page.getByLabel(/^Password/).fill('mango river 42'); await page.getByLabel('Same password again').fill('mango river 43')
+  await page.getByRole('button', { name: 'Encrypt and save' }).click(); await page.getByText('passwords are different').waitFor()
+  await page.getByLabel('Same password again').fill('mango river 42')
+  const wait = page.waitForEvent('download'); await page.getByRole('button', { name: 'Encrypt and save' }).click()
+  const backup = readFileSync(await (await wait).path())
+  assert.doesNotMatch(backup.toString(), /Asha|holdings|mango/, 'the backup can be read without the password')
   const file = page.locator('input[type=file]')
   await file.setInputFiles({ name: 'bad.json', mimeType: 'application/json', buffer: Buffer.from('{"v":1,"lessons":{},"days":[],"holdings":[null],"profile":{}}') })
   await page.getByText('Nothing was changed').waitFor()
   await page.getByRole('button', { name: 'Erase everything' }).click(); await page.getByRole('button', { name: 'Tap again' }).click()
-  await file.setInputFiles({ name: 'good.json', mimeType: 'application/json', buffer: (await import('node:fs')).readFileSync(backup) })
+  await file.setInputFiles({ name: 'good.json', mimeType: 'application/json', buffer: backup })
+  await page.getByLabel(/^Password/).fill('wrong password'); await page.getByRole('button', { name: 'Unlock and restore' }).click()
+  await page.getByText('Wrong password').waitFor(); await fits('Unlock backup')
+  await page.getByLabel(/^Password/).fill('mango river 42'); await page.getByRole('button', { name: 'Unlock and restore' }).click()
   await page.getByText('Backup restored').waitFor()
   await page.reload(); await tab(page, 'My tree'); await page.getByText('A very long fund name').waitFor()
 }
