@@ -1,0 +1,9 @@
+node_modules
+dist
+release
+android/app/build
+android/.gradle
+*.sqlite*
+.env
+__pycache__
+test-results

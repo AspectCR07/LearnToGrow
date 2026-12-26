@@ -1,0 +1,23 @@
+{
+  "train_profiles": 14000,
+  "holdout_profiles": 1500,
+  "candidate_mixes": 3000,
+  "market_futures": 3000,
+  "models": {
+    "neural_net": {
+      "avg_pct_of_money_misplaced": 3.55,
+      "p95_pct_of_money_misplaced": 8.49,
+      "avg_suitability_gap": 0.275
+    },
+    "linear": {
+      "avg_pct_of_money_misplaced": 7.32,
+      "p95_pct_of_money_misplaced": 13.42,
+      "avg_suitability_gap": 0.427
+    },
+    "100_minus_age_rule": {
+      "avg_pct_of_money_misplaced": 61.54,
+      "p95_pct_of_money_misplaced": 68.15,
+      "avg_suitability_gap": 8.316
+    }
+  }
+}

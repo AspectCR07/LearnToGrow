@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Learn To Grow</string>
+    <string name="title_activity_main">Learn To Grow</string>
+    <string name="package_name">app.banyan.learn</string>
+    <string name="custom_url_scheme">app.banyan.learn</string>
+</resources>

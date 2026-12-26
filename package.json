@@ -1,0 +1,60 @@
+{
+  "name": "learn-to-grow",
+  "productName": "Learn To Grow",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Learn investing from zero, plan a mix that fits you, and track how well you spread it.",
+  "author": "Learn To Grow",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "node tests/run.mjs",
+    "test:app": "node tests/e2e/app.mjs",
+    "test:desktop": "node tests/e2e/desktop.mjs",
+    "start": "npm run build && node server/server.ts",
+    "server": "node server/server.ts",
+    "desktop": "npm run build && electron .",
+    "desktop:package": "npm run build && electron-builder --win",
+    "android:sync": "npm run build && cap sync android",
+    "train": "python ml/train.py"
+  },
+  "build": {
+    "appId": "app.banyan.learn",
+    "files": [
+      "dist/**",
+      "electron/**"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": "portable",
+      "icon": "public/icon-512.png"
+    }
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/share": "^9.0.3",
+    "@fontsource/baloo-2": "^6.0.0",
+    "@fontsource/mukta": "^6.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,84 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch: # adds a "Run workflow" button on the Actions page
+  schedule:
+    - cron: '30 3 * * 1' # every Monday, 9:00 am in India
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  logic:
+    name: Logic, sums and random people
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm test
+        env:
+          FUZZ_SEED: ${{ github.run_number }} # different made-up people every run
+      - name: Known security holes in what we ship
+        run: npm audit --omit=dev --audit-level=high
+
+  app:
+    name: Whole app in a browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: npm run test:app
+        env:
+          E2E_BROWSER: chrome
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with: { name: screenshots-of-failures, path: test-results, if-no-files-found: ignore }
+
+  android:
+    name: Android app
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - run: npm ci
+      - run: npm run android:sync
+      - run: ./gradlew :app:lintDebug :app:assembleDebug
+        working-directory: android
+      - uses: actions/upload-artifact@v7
+        with: { name: android-apk, path: android/app/build/outputs/apk/debug/app-debug.apk, if-no-files-found: error }
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with: { name: android-lint-report, path: android/app/build/reports, if-no-files-found: ignore }
+
+  windows:
+    name: Windows app
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: npm run test:desktop
+      - run: npx electron-builder --win --publish never
+      - uses: actions/upload-artifact@v7
+        with: { name: windows-app, path: release/*.exe, if-no-files-found: error }
