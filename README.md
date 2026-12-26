@@ -1,67 +1,95 @@
+<div align="center">
+
+<img src="public/icon.svg" width="110" alt="Learn To Grow logo: a banyan tree with the sun behind it">
+
 # Learn To Grow
 
-Learn investing from zero, get a mix that fits you, and see how well you have spread your money.
-Learn To Grow never holds money or places orders. It explains, suggests a mix, and links out to the places that do.
+**You saved some money. Learn what to do with it, two minutes at a time.**
 
-One codebase runs on the web, as a Windows/Mac/Linux app (Electron) and as an Android/iOS app (Capacitor).
+[![Tests](https://github.com/AspectCR07/LearnToGrow/actions/workflows/tests.yml/badge.svg)](https://github.com/AspectCR07/LearnToGrow/actions/workflows/tests.yml) ![Android 8+](https://img.shields.io/badge/Android-8.0%2B-22a06b?logo=android&logoColor=white) ![Windows](https://img.shields.io/badge/Windows-64--bit-338ced) ![Lessons](https://img.shields.io/badge/lessons-43-ffb51f)
 
-## Run it
+### [📱 Get it on Android](#-install-on-android) &nbsp;·&nbsp; [💻 Get it on Windows](#-run-on-windows)
 
-Needs Node 24 or newer.
+<img src="docs/learn.png" width="24%" alt="Learn screen with the next lesson and a growing tree">
+<img src="docs/lesson.png" width="24%" alt="A lesson working through tax on a gain, step by step">
+<img src="docs/plan.png" width="24%" alt="A suggested mix of seven types of investment">
+<img src="docs/score.png" width="24%" alt="Smart Score of 63 out of 100, with points for each part">
 
-```
+</div>
+
+## What it does
+
+A free app that teaches investing in India from zero, in plain words.
+
+| | |
+| :---: | --- |
+| 📚 | **Learn.** 43 short lessons, from "what is a share?" to tax and retirement, with sums worked out step by step. |
+| 🥧 | **Plan.** Answer eight questions and see an example mix that fits your goal, and why. |
+| 🌳 | **Grow your tree.** Record what you own. Each type of investment becomes a root of your banyan. |
+| 🏆 | **Smart Score.** Up to 100 points for spreading, planning, staying safe and learning. Never for having more money. |
+| ⛈️ | **Ride the storm.** Live through ten market years in a minute, and see if you hold your nerve. |
+
+🔒 **Private.** No account and no ads. What you enter stays on your device.
+
+## 📱 Install on Android
+
+Needs Android 8.0 or newer.
+
+1. On your phone, open the **[latest release](https://github.com/AspectCR07/LearnToGrow/releases/latest)**.
+2. Under **Assets**, tap **`LearnToGrow.apk`** to download it.
+3. Open the downloaded file. If Android asks, allow your browser to **install unknown apps**.
+4. Tap **Install**, then **Open**.
+
+> Android shows a warning because the app is not on the Play Store. Only install it from this page.
+
+**On an iPhone?** There is no iPhone app yet.
+
+## 💻 Run on Windows
+
+1. Open the **[latest release](https://github.com/AspectCR07/LearnToGrow/releases/latest)**.
+2. Under **Assets**, click **`LearnToGrow.exe`** to download it.
+3. Double-click the file. There is nothing to install.
+
+> Windows may say "Windows protected your PC", because the app is not signed yet. Click **More info**, then **Run anyway**.
+
+<div align="center">
+<img src="docs/desktop.png" width="85%" alt="The desktop app showing a tree beside how the investments are spread">
+</div>
+
+## 🛠️ Run from the code
+
+Works on Windows, Mac and Linux. You need [Git](https://git-scm.com) and [Node.js 24 or newer](https://nodejs.org).
+
+```bash
+git clone https://github.com/AspectCR07/LearnToGrow.git
+cd LearnToGrow
 npm install
-npm start          # builds, then serves the app at http://localhost:8787
+npm start
 ```
 
-`npm start` also prints an address for phones on the same Wi-Fi.
+Then open **http://localhost:8787** in your browser. To open it as a desktop app instead, run `npm run desktop`.
 
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Live-reloading app |
-| `npm test` | Tests for the model, plan rules, scoring, streaks, lessons and server |
-| `npm run test:app` | Uses the whole built app in a real browser: every screen, every lesson, four screen sizes |
-| `npm run test:desktop` | Opens the desktop app and checks that it works |
-| `npm run desktop` | Opens the desktop app |
-| `npm run desktop:package` | Builds a portable `.exe` into `release/` |
-| `npm run android:sync` | Copies the app into `android/`, ready for Android Studio |
-| `npm run train` | Retrains the allocation model (Python, numpy, scikit-learn; under a minute) |
+Want to change something? See the [developer notes](docs/DEVELOPMENT.md).
 
-iOS needs a Mac: `npm i @capacitor/ios && npx cap add ios`.
+## ❓ Questions
 
-## How the parts fit
+<details><summary><b>Does it buy investments for me?</b></summary><br>
 
-| Folder | Contents |
-| --- | --- |
-| `src/data/lessons.ts` | The basic lessons, as plain data. Add one by copying another. |
-| `src/data/detail.ts` | The detailed lessons with worked examples |
-| `src/data/assets.ts` | The seven investment types, what to check, and where the buy links go |
-| `src/engine/` | Plan, simulation, Smart Score, streaks. No screen code, so it is easy to test. |
-| `ml/train.py` | Market assumptions and model training |
-| `server/server.ts` | Serves the built app. No dependencies, and stores nothing. |
+No. It never holds your money or places orders. It explains things and links to places where you can invest. It earns nothing from those links.
+</details>
 
-### The model
+<details><summary><b>How do I move my progress to a new phone?</b></summary><br>
 
-No public dataset of "correct" portfolios exists, so the model learns from a simulation. A slow teacher tries
-3,000 mixes against 3,000 simulated market futures for each of 14,000 made-up investors. A small neural network
-learns to copy it, and runs on the device. `ml/metrics.json` has the results on investors it never saw.
+Go to **You → Save a backup**, send the file to your new phone, then choose **You → Restore a backup**. The file is not encrypted, so keep it private.
+</details>
 
-The network's answer then passes through fixed rules in `src/engine/allocator.ts`: emergency money first, expensive debt first,
-and a ceiling on shares that is zero when the money is needed within two years.
+<details><summary><b>Does it work offline?</b></summary><br>
 
-**The output is only as good as the assumptions at the top of `ml/train.py`.** They are judgement calls, not forecasts.
-Have someone qualified review them before the public relies on this.
+Yes. The Android and Windows apps work without internet. Only the links to other websites need it.
+</details>
 
-### Smart Score
+## ⚠️ Please read
 
-Spread 30, fit to plan 30, safety 20, knowledge 20. Amounts are never part of it, and the score is worked out on the device.
-XP comes only from learning, never from investing more.
+Learn To Grow is for **education**. It is not a SEBI-registered investment adviser, and its mixes are examples, not personal advice. All investments can lose value. Tax rules and rates were checked in December 2026 and may have changed.
 
-## Before a public launch in India
-
-- **SEBI registration.** Personalised investment advice generally requires registration as an Investment Adviser. Learn To Grow suggests
-  types of investment and never names a stock or fund to buy, but a personalised mix may still count. Get a securities lawyer's view.
-- **Prices and prizes.** SEBI's May 2026 circular reportedly limits education platforms to market prices at least 30 days old and bars monetary
-  incentives for participants. That is why there are no live prices, and why scores should not earn cash prizes. Read the circular itself.
-- **Referral fees.** The buy links earn nothing. Adding commissions changes the legal position and the "earns nothing" text in the app.
-- **Facts that expire.** Tax rates and rules in `lessons.ts` and `detail.ts` were checked in December 2026. Recheck after each Union Budget.
+<div align="center"><br>Made by <b>Mitthilesh</b> 🌱</div>
