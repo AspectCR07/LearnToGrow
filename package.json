@@ -6,6 +6,7 @@
   "type": "module",
   "description": "Learn investing from zero, plan a mix that fits you, and track how well you spread it.",
   "author": "Learn To Grow",
+  "license": "MIT",
   "main": "electron/main.cjs",
   "scripts": {
     "dev": "vite",

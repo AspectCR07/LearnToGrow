@@ -94,4 +94,8 @@ Yes. The Android and Windows apps work without internet. Only the links to other
 
 Learn To Grow is for **education**. It is not a SEBI-registered investment adviser, and its mixes are examples, not personal advice. All investments can lose value. Tax rules and rates were checked in December 2026 and may have changed.
 
+## 📄 License
+
+[MIT](LICENSE). You can use, change and share this code, as long as you keep the copyright notice.
+
 <div align="center"><br>Made by <b>Mitthilesh</b> 🌱</div>
